@@ -7,20 +7,25 @@ typedef struct {
  int tail;
  int count;
 }CircularBuffer;
+void init_buffer(CircularBuffer *cb){
+    cb->head=0;
+    cb->tail=0;
+    cb->count=0;
+}
 bool is_empty(CircularBuffer *cb){
     return cb->count==0;
 }
 bool is_full(CircularBuffer *cb){
-    return cb->count==0;
+    return cb->count==SIZE;
 }
-bool push(CircularBuffer *cb,char c){
+bool push(CircularBuffer *cb,const char c){
  if(is_full(cb)){return false;}
  cb->data[cb->tail]=c;
  cb->tail=(cb->tail +1)%SIZE;
  cb->count++;
  return true;
 }
-bool pop(CircularBuffer *cb,int *c){
+bool pop(CircularBuffer *cb,char *c){
     if(is_empty(cb)){return false;}
     *c=cb->data[cb->head];
     cb->head=(cb->head +1)%SIZE;
@@ -33,6 +38,16 @@ void print_buffer(CircularBuffer *cb){
         printf("%c",cb->data[index]);
         index=(index+1)%SIZE;
     }
+}
+bool receive_string(CircularBuffer *cb,const char *str){
+    int i=0;
+ while(str[i]!='\0'){
+    if(!push(cb,str[i])){
+        return false;
+    }
+    i++;
+ }
+ return true;
 }
 int main (){
     return 0;
