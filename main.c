@@ -27,6 +27,13 @@ bool pop(CircularBuffer *cb,int *c){
     cb->count--;
     return true;
 }
+void print_buffer(CircularBuffer *cb){
+    int index=cb->head;
+    for(int i=0;i<cb->count;i++){
+        printf("%c",cb->data[index]);
+        index=(index+1)%SIZE;
+    }
+}
 int main (){
     return 0;
 }
