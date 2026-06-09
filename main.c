@@ -6,4 +6,4 @@ typedef struct {
  int head;
  int tail;
  int count;
-}CircularBuffer
+}CircularBuffer;
