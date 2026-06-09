@@ -50,5 +50,23 @@ bool receive_string(CircularBuffer *cb,const char *str){
  return true;
 }
 int main (){
+    CircularBuffer cb;
+    init_buffer(&cb);
+    is_empty(&cb);
+    push(&cb,'H');
+    push(&cb,'e');
+    push(&cb,'l');
+    push(&cb,'l');
+    push(&cb,'o');
+    is_full(&cb);
+    print_buffer(&cb);
+    char c;
+    pop(&cb,&c);
+    pop(&cb,&c);
+    pop(&cb,&c);
+    pop(&cb,&c);
+    pop(&cb,&c);
+    char *str="hello";
+    receive_string(&cb,str);
     return 0;
 }
