@@ -13,16 +13,16 @@ bool is_empty(CircularBuffer *cb){
 bool is_full(CircularBuffer *cb){
     return cb->count==0;
 }
-bool push(CircularBuffer *cb,int val){
+bool push(CircularBuffer *cb,char c){
  if(is_full(cb)){return false;}
- cb->data[cb->tail]=val;
+ cb->data[cb->tail]=c;
  cb->tail=(cb->tail +1)%SIZE;
  cb->count++;
  return true;
 }
-bool pop(CircularBuffer *cb,int *val){
+bool pop(CircularBuffer *cb,int *c){
     if(is_empty(cb)){return false;}
-    *val=cb->data[cb->head];
+    *c=cb->data[cb->head];
     cb->head=(cb->head +1)%SIZE;
     cb->count--;
     return true;
